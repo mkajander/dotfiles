@@ -1,0 +1,8 @@
+# Shell scripts must keep LF: core.autocrlf=true would give them CRLF on checkout,
+# and bash and zsh fail on CRLF.
+dot_bash* text eol=lf
+dot_zshrc* text eol=lf
+private_dot_zsh/** text eol=lf
+*.sh text eol=lf
+*.sh.tmpl text eol=lf
+private_dot_config/direnv/** text eol=lf

@@ -8,6 +8,7 @@ LICENSE
 .git/
 .github/
 .gitignore
+.gitattributes
 .DS_Store
 README.md
 LICENSE
