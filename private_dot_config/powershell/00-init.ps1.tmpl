@@ -10,7 +10,11 @@ if (Get-Command starship -ErrorAction SilentlyContinue) {
 
 
 # PATH exports
-$env:DOTNET_ROOT = "$HOME\.dotnet"
+if ($IsWindows) {
+    $env:DOTNET_ROOT = "C:\Program Files\dotnet"
+} else {
+    $env:DOTNET_ROOT = "$HOME/.dotnet"
+}
 $env:PATH = "$env:DOTNET_ROOT;$HOME\.dotnet\tools;$env:PATH"
 
 # Android SDK setup (if installed)

@@ -1,0 +1,2 @@
+# Login shells (Git Bash) read this file; keep everything in ~/.bashrc.
+if [ -f ~/.bashrc ]; then . ~/.bashrc; fi

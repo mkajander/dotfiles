@@ -1,32 +1,12 @@
-# Microsoft.PowerShell_profile.ps1 - Main PowerShell profile
-# This file loads modular configuration from ~/.config/powershell/
-
-Write-Host "Loading profile: $PSCommandPath" -ForegroundColor Cyan
-
-# Load initial setup (PATH, exports, Starship)
-if (Test-Path "$HOME/.config/powershell/00-init.ps1") {
-    . "$HOME/.config/powershell/00-init.ps1"
-} else {
-    Write-Host "00-init.ps1 not found. Skipping..." -ForegroundColor Yellow
+if ($env:TERM -ne 'dumb') {
+    Invoke-Expression (&starship init powershell)
 }
 
-# Load tool configurations (FZF, Bat, Eza, etc.)
-if (Test-Path "$HOME/.config/powershell/10-tools.ps1") {
-    . "$HOME/.config/powershell/10-tools.ps1"
+# direnv: load the .envrc of the current folder (cloud targets per repo).
+# Git Bash for direnv comes from ~/.config/direnv/direnv.toml (bash_path).
+if (Get-Command direnv -ErrorAction SilentlyContinue) {
+    Invoke-Expression "$(direnv hook pwsh)"
+    $direnvExport = (direnv export pwsh) -join [Environment]::NewLine
+    if ($direnvExport) { Invoke-Expression $direnvExport }
+    Remove-Variable direnvExport
 }
-
-# Load custom functions
-if (Test-Path "$HOME/.config/powershell/20-functions.ps1") {
-    . "$HOME/.config/powershell/20-functions.ps1"
-}
-
-# Load OS-specific configurations
-if (Test-Path "$HOME/.config/powershell/30-os-specific.ps1") {
-    . "$HOME/.config/powershell/30-os-specific.ps1"
-}
-
-# Load final setup and completions
-if (Test-Path "$HOME/.config/powershell/99-final.ps1") {
-    . "$HOME/.config/powershell/99-final.ps1"
-}
-
