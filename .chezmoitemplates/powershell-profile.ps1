@@ -9,6 +9,8 @@ if ($env:TERM -ne 'dumb') {
 # Git Bash for direnv comes from ~/.config/direnv/direnv.toml (bash_path).
 # direnv finds its config and allow list under HOME, which Windows does not set.
 # Git Bash sets HOME to the user folder; this gives PowerShell the same value.
+# To test this profile from Git Bash, unset HOME first (env -u HOME pwsh ...),
+# or Git Bash's HOME hides a failure here.
 if (-not $env:HOME) { $env:HOME = $HOME }
 if (Get-Command direnv -ErrorAction SilentlyContinue) {
     if ($PSVersionTable.PSVersion -ge [version]'7.2') {
