@@ -1,12 +1,1 @@
-if ($env:TERM -ne 'dumb') {
-    Invoke-Expression (&starship init powershell)
-}
-
-# direnv: load the .envrc of the current folder (cloud targets per repo).
-# Git Bash for direnv comes from ~/.config/direnv/direnv.toml (bash_path).
-if (Get-Command direnv -ErrorAction SilentlyContinue) {
-    Invoke-Expression "$(direnv hook pwsh)"
-    $direnvExport = (direnv export pwsh) -join [Environment]::NewLine
-    if ($direnvExport) { Invoke-Expression $direnvExport }
-    Remove-Variable direnvExport
-}
+{{ template "powershell-profile.ps1" . }}
