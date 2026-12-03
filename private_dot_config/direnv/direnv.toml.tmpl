@@ -1,0 +1,6 @@
+[global]
+hide_env_diff = true
+{{- if eq .chezmoi.os "windows" }}
+# direnv runs each .envrc with bash; on Windows, the one from Git for Windows.
+bash_path = 'C:\Program Files\Git\bin\bash.exe'
+{{- end }}

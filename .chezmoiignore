@@ -10,8 +10,6 @@ LICENSE
 .gitignore
 .gitattributes
 .DS_Store
-README.md
-LICENSE
 
 # --- OS-specific ignores ---
 {{- if eq .chezmoi.os "windows" }}
@@ -26,12 +24,13 @@ install-packages.sh
 {{- else }}
 
 # Ignore Windows-specific stuff on macOS/Linux
-Documents/          # if you don't want chezmoi touching ~/Documents at all
+# The PowerShell profiles live under OneDrive/Documents on Windows only
+OneDrive/
 .config/powershell/**
 .config/starship.toml
 
 # Windows helper scripts / installers (targets)
 install-packages.ps1
-scoop-packages.ps1
+scoop_packages.ps1
 
 {{- end }}

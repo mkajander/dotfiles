@@ -1,8 +1,6 @@
-# Shell scripts must keep LF: core.autocrlf=true would give them CRLF on checkout,
-# and bash and zsh fail on CRLF.
-dot_bash* text eol=lf
-dot_zshrc* text eol=lf
-private_dot_zsh/** text eol=lf
-*.sh text eol=lf
-*.sh.tmpl text eol=lf
-private_dot_config/direnv/** text eol=lf
+# Every text file is LF, in the repo and in the working tree, on every OS,
+# whatever core.autocrlf is set to. chezmoi copies files as they are, so the
+# files in $HOME are LF too. bash and zsh need LF; PowerShell, Starship and
+# direnv read LF on Windows without problems. Git still detects binary files
+# and leaves them unchanged.
+* text=auto eol=lf

@@ -1,4 +1,0 @@
-# direnv runs each .envrc with bash; on Windows, the one from Git for Windows.
-[global]
-bash_path = 'C:\Program Files\Git\bin\bash.exe'
-hide_env_diff = true
