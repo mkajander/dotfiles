@@ -1,0 +1,25 @@
+#!/bin/bash
+# run_once_install-nvm.sh.tmpl
+# This script installs Node Version Manager (nvm)
+
+set -e
+
+NVM_DIR="$HOME/.nvm"
+NVM_VERSION="v0.40.3"
+
+if [ -s "$NVM_DIR/nvm.sh" ]; then
+  echo "✅ nvm already installed at $NVM_DIR"
+  exit 0
+fi
+
+echo "📦 Installing nvm $NVM_VERSION to $NVM_DIR ..."
+mkdir -p "$NVM_DIR"
+PROFILE=/dev/null NVM_DIR="$NVM_DIR" bash -c \
+  "curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/$NVM_VERSION/install.sh | bash"
+
+if [ -s "$NVM_DIR/nvm.sh" ]; then
+  echo "✅ nvm installed at $NVM_DIR"
+else
+  echo "❌ nvm install failed (nvm.sh not found at $NVM_DIR/nvm.sh)"
+  exit 1
+fi

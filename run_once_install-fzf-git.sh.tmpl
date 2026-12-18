@@ -1,0 +1,14 @@
+#!/bin/bash
+# run_once_install-fzf-git.sh.tmpl
+# This script installs fzf-git.sh
+
+set -e
+
+if [ ! -d "$HOME/fzf-git.sh" ]; then
+  echo "📦 Installing fzf-git.sh..."
+  mkdir -p "$HOME/fzf-git.sh"
+  curl -fsSL https://raw.githubusercontent.com/junegunn/fzf-git.sh/main/fzf-git.sh -o "$HOME/fzf-git.sh/fzf-git.sh"
+  echo "✅ fzf-git.sh installed successfully!"
+else
+  echo "✅ fzf-git.sh already exists, skipping..."
+fi

@@ -1,0 +1,39 @@
+# ~/.zshenv runs before /etc/zshrc and must never emit console output.
+# Keep core system paths available even when zsh is launched with a sparse PATH.
+typeset -gU path
+typeset -ga _zshenv_inherited_path
+_zshenv_inherited_path=()
+for _zshenv_path_entry in $path; do
+  [[ -n "$_zshenv_path_entry" && -d "$_zshenv_path_entry" ]] && _zshenv_inherited_path+=("$_zshenv_path_entry")
+done
+
+path=(
+  "$HOME/.local/bin"
+  /opt/homebrew/bin
+  /opt/homebrew/sbin
+  /usr/local/bin
+  /usr/local/share/dotnet
+  "$HOME/.dotnet/tools"
+  $_zshenv_inherited_path
+  /usr/bin
+  /bin
+  /usr/sbin
+  /sbin
+)
+export PATH
+unset _zshenv_inherited_path _zshenv_path_entry
+
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+{{- if eq .chezmoi.os "darwin" }}
+
+# mkdevforge: load direnv for agent shells (Claude, Codex, agy). They are
+# non-interactive, so the direnv hook in .zshrc never runs for them.
+if [[ ! -o interactive && -x /opt/homebrew/bin/direnv ]]; then
+  case "$PWD/" in
+    "$HOME"/Development/mkdevforge/*)
+      eval "$(/opt/homebrew/bin/direnv export zsh 2>/dev/null)" ;;
+    "$HOME"/.t3/worktrees/(argocd-homelab|blog-astro|byeslide|wpf-tools-mcp)/*)
+      eval "$(cd "$HOME/Development/mkdevforge" && /opt/homebrew/bin/direnv export zsh 2>/dev/null)" ;;
+  esac
+fi
+{{- end }}

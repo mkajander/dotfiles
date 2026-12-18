@@ -16,10 +16,15 @@ LICENSE
 
 # Ignore Unix/macOS shell config on Windows
 .zshrc
+.zshenv
 .zsh/**
 
 # Ignore Unix-only helper scripts / installers (targets)
 install-packages.sh
+install-fzf-git.sh
+install-nvm.sh
+install-ohmyzsh.sh
+install-zsh-plugins.sh
 
 {{- else }}
 

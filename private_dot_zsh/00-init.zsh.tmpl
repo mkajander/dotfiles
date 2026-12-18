@@ -12,7 +12,11 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 
 # PATH exports
+{{- if eq .chezmoi.os "darwin" }}
+export DOTNET_ROOT="/usr/local/share/dotnet"
+{{- else }}
 export DOTNET_ROOT="$HOME/.dotnet"
+{{- end }}
 export PATH="$DOTNET_ROOT:$HOME/.dotnet/tools:$PATH"
 
 # Android SDK setup
