@@ -101,7 +101,7 @@ This repository contains my personal configuration files (dotfiles) for a consis
 ├── .chezmoiignore                  # Files to ignore per OS
 ├── dot_zshrc.tmpl                  # Main Zsh configuration (macOS/Linux)
 ├── private_dot_zsh/                # Modular Zsh configuration
-│   ├── 00-init.zsh.tmpl           # PATH, exports, Powerlevel10k
+│   ├── 00-init.zsh.tmpl           # PATH, exports
 │   ├── 10-tools.zsh.tmpl          # Tool configs (fzf, bat, eza, etc.)
 │   ├── 20-functions.zsh.tmpl      # Custom shell functions
 │   ├── 30-os-specific.zsh.tmpl    # OS-specific settings
@@ -436,7 +436,7 @@ chezmoi help <command>
 ### Shell Enhancements
 - **Zsh** (macOS/Linux) with Oh My Zsh
 - **PowerShell 7+** (Windows)
-- **Starship** (Windows) / **Powerlevel10k** (macOS/Linux) - Modern prompt
+- **Starship** - Same prompt on Windows, macOS and Linux (`~/.config/starship.toml`)
 
 ### Modern CLI Tools
 - **eza** - Modern replacement for `ls`
@@ -473,7 +473,6 @@ This is a personal dotfiles repository so feel free to fork it but I'm not accep
 
 - [chezmoi Documentation](https://www.chezmoi.io/)
 - [Oh My Zsh](https://ohmyz.sh/)
-- [Powerlevel10k](https://github.com/romkatv/powerlevel10k)
 - [Starship](https://starship.rs/)
 - [Homebrew](https://brew.sh/)
 - [Scoop](https://scoop.sh/)

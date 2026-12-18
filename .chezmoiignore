@@ -32,7 +32,6 @@ install-zsh-plugins.sh
 # The PowerShell profiles live under OneDrive/Documents on Windows only
 OneDrive/
 .config/powershell/**
-.config/starship.toml
 
 # Windows helper scripts / installers (targets)
 install-packages.ps1
